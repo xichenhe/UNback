@@ -20,7 +20,7 @@ namespace ToolNBack
         public const string ToolsResourcePath = "Prefabs/Toolboard/Prefabs/Tools";
 
         [Header("Experimenter Settings")]
-        [Tooltip("Working-memory (WM) load level: Low = 0-back, Optimal = 2-back, High = 3-back.")]
+        [Tooltip("Working-memory (WM) load level: Low = 0-back, Optimal = 1-back, High = 2-back.")]
         [SerializeField] private WMLoadLevel _level = WMLoadLevel.Optimal;
         [Tooltip("When set, the custom settings below replace the level preset.")]
         [SerializeField] private bool _overridePreset;
@@ -81,7 +81,7 @@ namespace ToolNBack
         [SerializeField, Min(30f)] private float _baselineRestDuration = 90f;
         [Tooltip("Washout rest after each block (and its effort rating) in seconds — with the rating the gap stays about 20 s, enough for pupil and load state to settle; also contributes baseline-labeled windows. The final washout doubles as the closing baseline.")]
         [SerializeField, Min(5f)] private float _interBlockRestDuration = 15f;
-        [Tooltip("Insert one practice block (Optimal level, feedback allowed, marked practice=1 in the markers) after the opening rest.")]
+        [Tooltip("Insert one practice block (High level, 2-back, feedback allowed, marked practice=1 in the markers) after the opening rest.")]
         [SerializeField] private bool _includePracticeBlock = true;
         [Tooltip("When non-empty, replaces the generated default plan.")]
         [SerializeField] private List<SessionBlock> _customBlocks = new List<SessionBlock>();

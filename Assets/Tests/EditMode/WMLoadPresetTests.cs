@@ -12,15 +12,18 @@ namespace ToolNBack.Tests
         }
 
         [Test]
-        public void Optimal_IsTwoBack()
+        public void Optimal_IsOneBack()
         {
-            Assert.AreEqual(2, WMLoadPresets.Get(WMLoadLevel.Optimal).N);
+            Assert.AreEqual(1, WMLoadPresets.Get(WMLoadLevel.Optimal).N);
         }
 
         [Test]
-        public void High_IsThreeBack()
+        public void High_IsTwoBack()
         {
-            Assert.AreEqual(3, WMLoadPresets.Get(WMLoadLevel.High).N);
+            // Not 3-back: pilot participants could not do it, and past capacity effort
+            // (and the pupil and EEG signs of it) stops rising, so the top level is the
+            // hardest one people can still keep up.
+            Assert.AreEqual(2, WMLoadPresets.Get(WMLoadLevel.High).N);
         }
 
         [Test]

@@ -48,11 +48,11 @@ namespace ToolNBack.Tests
         [Test]
         public void MultiBlock_RunsTaskBlocks_InCounterbalancedOrder_AcrossRests()
         {
-            // Order 3 is Optimal, High, Low -> N = 2, 3, 0.
+            // Order 3 is Optimal, High, Low -> N = 1, 2, 0.
             MonoBehaviour manager = NewMultiBlockManager(cbIndex: 3, reps: 1, includePractice: false);
 
             var seenNs = new List<int>();
-            foreach (int expected in new[] { 2, 3, 0 })
+            foreach (int expected in new[] { 1, 2, 0 })
             {
                 TickRest(manager, Rest + 0.1f);
                 ToolNBackTask task = GetTask(manager);
@@ -63,7 +63,7 @@ namespace ToolNBack.Tests
                 DriveToFinish(task);
             }
 
-            CollectionAssert.AreEqual(new[] { 2, 3, 0 }, seenNs,
+            CollectionAssert.AreEqual(new[] { 1, 2, 0 }, seenNs,
                 "task blocks must follow the participant's counterbalanced level order");
         }
 
@@ -83,8 +83,8 @@ namespace ToolNBack.Tests
             string summary = ReadInstructionText(manager);
             StringAssert.Contains("Session complete", summary);
             // Never responding: hits 0 of all targets. Preset target counts are exact,
-            // round(0.3 x (13 - N)): 0-back 4, 2-back 3, 3-back 3 -> 10 across the three blocks.
-            StringAssert.Contains("Hits: 0/10", summary);
+            // round(0.3 x (13 - N)): 0-back 4, 1-back 4, 2-back 3 -> 11 across the three blocks.
+            StringAssert.Contains("Hits: 0/11", summary);
         }
 
         [Test]
@@ -197,7 +197,7 @@ namespace ToolNBack.Tests
             // Opening rest -> practice block (feedback must work there).
             TickRest(manager, Rest + 0.1f);
             ToolNBackTask practice = GetTask(manager);
-            Assert.AreEqual(2, practice.N, "practice runs at the Optimal (2-back) level");
+            Assert.AreEqual(2, practice.N, "practice runs at the High (2-back) level");
             BeginRunning(manager);
             practice.Run(0.05f); // first stimulus on the panel
             HandleOnInput(manager);
@@ -229,7 +229,7 @@ namespace ToolNBack.Tests
 
             ToolNBackTask nextRound = GetTask(manager);
             Assert.AreNotSame(firstRound, nextRound, "a finished practice round must be followed by another round");
-            Assert.AreEqual(2, nextRound.N, "the new round is practice again (Optimal, 2-back)");
+            Assert.AreEqual(2, nextRound.N, "the new round is practice again (High, 2-back)");
             Assert.AreNotEqual(string.Join(",", firstRound.Sequence), string.Join(",", nextRound.Sequence),
                 "each round needs a fresh sequence so it cannot be memorized");
             Assert.IsTrue(IsPracticing(manager), "practice only ends when the experimenter ends it");

@@ -50,7 +50,8 @@ namespace ToolNBack
 
         /// <summary>
         /// Standard session: a LONG opening rest (it feeds the EEG auto-baseline and
-        /// the frozen artifact-model fit), optional practice (Optimal level), then the
+        /// the frozen artifact-model fit), optional practice (High level, so the hardest
+        /// recorded condition is practiced before it is recorded), then the
         /// levels in the counterbalanced order, repeated. Every non-rest block is
         /// followed by a SHORT washout rest — between conditions the rest only needs
         /// to let pupil and load state settle, and shorter washouts keep the session
@@ -64,7 +65,7 @@ namespace ToolNBack
 
             if (includePractice)
             {
-                plan.Add(new SessionBlock { Kind = SessionBlockKind.Practice, Level = WMLoadLevel.Optimal });
+                plan.Add(new SessionBlock { Kind = SessionBlockKind.Practice, Level = WMLoadLevel.High });
                 plan.Add(RestBlock(interBlockRestDuration));
             }
 

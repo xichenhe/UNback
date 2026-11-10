@@ -120,13 +120,13 @@ namespace ToolNBack.Tests
         }
 
         [Test]
-        public void DefaultPlan_PracticeBlock_FollowsOpeningRest_AtOptimalLevel_OnlyWhenEnabled()
+        public void DefaultPlan_PracticeBlock_FollowsOpeningRest_AtHighLevel_OnlyWhenEnabled()
         {
             List<SessionBlock> withPractice = SessionPlanner.DefaultPlan(0, 1, 90f, 30f, includePractice: true);
             Assert.AreEqual(SessionBlockKind.Practice, withPractice[1].Kind,
                 "practice comes right after the opening rest");
-            Assert.AreEqual(WMLoadLevel.Optimal, withPractice[1].Level,
-                "practice uses the Optimal (2-back) level participants must master");
+            Assert.AreEqual(WMLoadLevel.High, withPractice[1].Level,
+                "practice uses the High (2-back) level, the hardest one participants must master");
 
             List<SessionBlock> withoutPractice = SessionPlanner.DefaultPlan(0, 1, 90f, 30f, includePractice: false);
             foreach (SessionBlock block in withoutPractice)

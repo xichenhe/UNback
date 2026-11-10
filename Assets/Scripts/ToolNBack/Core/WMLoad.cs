@@ -52,7 +52,7 @@ namespace ToolNBack
             // holding out whole blocks, so slow drift cannot pass for load.
             var settings = new ToolNBackSettings
             {
-                N = 2, // Optimal: classic 2-back
+                N = 1, // Optimal: 1-back
                 StimulusDuration = 1.5f,
                 InterStimulusDuration = 2.0f,
                 SequenceLength = 13,
@@ -66,7 +66,10 @@ namespace ToolNBack
                     settings.N = 0; // respond whenever the designated target tool appears
                     break;
                 case WMLoadLevel.High:
-                    settings.N = 3;
+                    // 2-back, not 3-back: pilot participants could not do 3-back, and past
+                    // capacity effort (and its pupil and EEG signs) stops rising, so the top
+                    // level is the hardest one people can still keep up.
+                    settings.N = 2;
                     break;
             }
 

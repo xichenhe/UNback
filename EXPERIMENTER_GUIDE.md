@@ -199,13 +199,18 @@ head. Responses and all LSL markers/JSONL logging work exactly like the text tas
   | Level | Task | Pace (stimulus / ISI) | Trials | Duration |
   |---|---|---|---|---|
   | `Low` | 0-back — respond whenever the designated target tool appears | 1.5 s / 2.0 s | 13 | 45.5 s |
-  | `Optimal` | 2-back — respond when the tool matches the one 2 back | 1.5 s / 2.0 s | 13 | 45.5 s |
-  | `High` | 3-back — respond when the tool matches the one 3 back | 1.5 s / 2.0 s | 13 | 45.5 s |
+  | `Optimal` | 1-back — respond when the tool matches the one just before it | 1.5 s / 2.0 s | 13 | 45.5 s |
+  | `High` | 2-back — respond when the tool matches the one 2 back | 1.5 s / 2.0 s | 13 | 45.5 s |
+
+  High was 3-back until November 2026. Pilot participants could not do it, and past
+  capacity effort (and the pupil and EEG signs of it) stops rising, so a 3-back block
+  would teach CLAd-EEG "high load" from people giving up. The top level is therefore the
+  hardest one people can still keep up.
 
   All three levels deliberately share identical timing and trial count, so **N — the
   WM load — is the only difference between conditions**: every block records the same
   duration (equal spectral epochs), stimulus/target event counts are near-equal
-  (4/3/3 targets per block), and the EEG contrast between levels cannot be confounded by
+  (4/4/3 targets per block), and the EEG contrast between levels cannot be confounded by
   stimulus rate. Blocks are short on purpose: the multi-block session (3c) runs four
   of them per level.
 
@@ -275,7 +280,8 @@ tool scene with **Multi Block Session** ticked on the **Tool NBack** object.
 
 - **Default plan**: a long opening rest baseline (**Baseline Rest Duration**,
   default 90 s — it feeds CLAd-EEG's auto-baseline and the frozen EEG
-  artifact-model fit) → practice (Optimal level, feedback allowed) → then
+  artifact-model fit) → practice (High level, 2-back, feedback allowed — so the hardest
+  recorded level is practiced before it is recorded) → then
   `Repetitions Per Level` (4) x the three levels in the participant's counterbalanced
   order, **each repetition rotated by one** (A-B-C, B-C-A, C-A-B, A-B-C) — average
   serial positions stay near-balanced within the participant (the classifier is

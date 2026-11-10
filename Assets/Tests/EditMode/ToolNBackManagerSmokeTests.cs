@@ -216,7 +216,7 @@ namespace ToolNBack.Tests
             var task = GetTask();
 
             Assert.NotNull(task, "Start must create the core task");
-            Assert.AreEqual(2, task.N, "default level Optimal must be a 2-back");
+            Assert.AreEqual(1, task.N, "default level Optimal must be a 1-back");
 
             Transform pool = _root.transform.Find("Tool Pool");
             Assert.NotNull(pool, "Start must create the tool pool");

@@ -441,7 +441,10 @@ kept on**, and with the **CLAd-EEG service running throughout**:
    Once the participant has the hang of the practice, click **End Practice → Next
    Stage** in the Tool NBack inspector — practice does not end on its own. CLAd-EEG reads `UNbackEventMarkerLSL` and collects **labeled** calibration data:
    rest blocks feed its baseline, task blocks feed the low/optimal/high training
-   pools; practice is ignored. UNback's `session_end` **freezes the model**.
+   pools; practice is ignored. UNback's `session_end` **freezes the model**. Let the
+   session run to its end: before you stop Play, wait until the panel shows
+   **Session complete!** and the CLAd-EEG console prints
+   `... the model is FROZEN for estimation.`
 3. **Keep the headset on the participant.** Stop Unity Play mode in UNback and open
    the CLAdVR project/build. The Varjo gaze stream, the marker streams and
    `CLAdSceneLuminanceLSL` reappear under the same names (`CLAdMotionLSL` never stops;
@@ -462,6 +465,20 @@ kept on**, and with the **CLAd-EEG service running throughout**:
 Two rules this protocol depends on: the EEG script and CLAd-EEG service are never
 restarted mid-session (the calibration lives in the service's memory), and the
 Unity switch happens between — never during — recorded blocks.
+
+Two more rules come from how CLAd-EEG tells UNback runs apart:
+
+- **Every Play of UNback starts the calibration over.** CLAd-EEG treats each time
+  UNback enters Play mode as a new session and drops what it had collected, a frozen
+  model included (its console then prints `New UNback session detected ...`). Run any
+  demo or test Play, such as the single-block scene (3b), *before* the calibration
+  session, and do not press Play in UNback again after it until drilling is over. If
+  UNback has to be restarted during the calibration, run the whole session again from
+  the start.
+- **The calibration session has to reach its end.** Only `session_end` freezes the
+  model. If Play is stopped earlier — even after the last recorded block — CLAd-EEG
+  stays in calibration, `calibration_mode` in `CLAdLoadStateLSL` stays at 1, and the
+  CLAdVR Instructor ignores the load state for the whole drilling task.
 
 **Pilot sessions** run this exact protocol, in this exact order: UNback, then the
 60-s rest in CLAdVR's drill scene, then drilling. The pilot's job is to test whether
